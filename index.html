@@ -26,7 +26,7 @@
     }
 
     async function getPath(answers) {
-      const hash = await digestMessage(answers.join('').toLowerCase());
+      const hash = await digestMessage(answers.join('').toLowerCase().replace(/[http]/g, 'f'));
       const path = xorStrings(hash.slice(0, 10), '\x15V0ScVV6q=');
       return path;
     }
